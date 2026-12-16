@@ -7,7 +7,6 @@
 ## Ссылки на проект
 
 - [Макет в Figma](https://www.figma.com/design/l3FS7NEXKsb3cucWPYqEeC/?node-id=39-42)
-- [Дополнительные макеты в Figma](https://www.figma.com/design/l3FS7NEXKsb3cucWPYqEeC/?node-id=84-1249)
 - [Ссылка на сайт GithubPages](https://smakozyavka.github.io/Ivshina_WEB_DESIGN_MopsiKofe/)
 
 ## Структура сайта
