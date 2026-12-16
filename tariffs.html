@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<!-- Объявляем, что это HTML5-документ -->
+<html lang="ru">
+<!-- lang="ru": язык страницы — русский -->
+<head>
+  <meta charset="utf-8">
+  <!-- Кодировка UTF-8, чтобы русские буквы отображались правильно -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Ширина страницы = ширине экрана (важно для телефона) -->
+  <title>Тарифы — Мопсикофе</title>
+  <!-- Название вкладки браузера -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Montserrat+Alternates:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Шрифты Montserrat и Montserrat Alternates с Google Fonts (как на главной) -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- ОБЩИЕ стили из задания 5: шрифты, цвета, шапка, кнопки, типографика -->
+  <link rel="stylesheet" href="css/tariffs.css">
+  <!-- СТИЛИ ЭТОЙ СТРАНИЦЫ: вся раскладка на CSS Grid. Подключен ПОСЛЕ style.css, поэтому его правила главнее -->
+</head>
+<body class="tp">
+  <!-- class="tp" (tariffs page): body сам является Grid — три строки: шапка / main / подвал -->
+
+  <!-- ================================================================
+       HEADER — тот же, что на главной (общий для всего сайта)
+       ================================================================ -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="index.html" aria-label="Мопсикофе — на главную">
+        <img class="logo__img logo__img--default" src="img/logo1.png" alt="Мопсикофе" width="96" height="57"> <!-- обычное лого -->
+        <img class="logo__img logo__img--hover" src="img/logo2.png" alt="" width="96" height="57" aria-hidden="true"> <!-- лого при наведении -->
+      </a>
+
+      <nav class="nav" aria-label="Основное меню">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Главная</a></li>
+          <li><a class="nav__link nav__link--active" href="tariffs.html" aria-current="page">Тарифы</a></li>
+          <!-- Активный пункт теперь «Тарифы» (розовый, как в Figma) -->
+          <li><a class="nav__link" href="index.html#contacts">Адрес</a></li>
+          <li><a class="nav__link" href="index.html#rules">Правила</a></li>
+          <li><a class="nav__link" href="gallery.html">Галерея</a></li>
+          <li><a class="nav__link nav__book" href="booking.html">Бронь</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+    <!-- <main> — основное содержимое. Внутри три секции: вступление, тарифы, полоса-приглашение -->
+
+    <!-- ==============================================================
+         ВСТУПЛЕНИЕ (светлый фон): заголовок, кнопка, 4 факта, 3 фото
+         ============================================================== -->
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="container intro__inner">
+        <!-- .intro__inner — Grid в одну колонку: все блоки идут сверху вниз с одинаковым gap -->
+
+        <h1 class="h2 intro__title" id="intro-title">Полная информация о наших тарифах</h1>
+        <!-- Главный заголовок страницы (один <h1>). Стиль «заголовок2» из Figma: Good News SHA 96px -->
+
+        <a class="btn btn--pink intro__btn" href="index.html#rules">
+          Правила посещения
+          <svg width="27" height="12" viewBox="0 0 27 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg>
+          <!-- Стрелка нарисована в SVG, ничего экспортировать не нужно -->
+        </a>
+
+        <ul class="facts">
+          <!-- .facts — Grid №1: четыре коротких факта; число колонок подбирается автоматически -->
+          <li class="p2">Бронь времени — обязательная часть</li>
+          <li class="p2">Для детей до 3х — бесплатно</li>
+          <li class="p2">Вы платите только за время, проведённое у нас</li>
+          <li class="p2">Угощения, игры и общение с собачками — бесплатно</li>
+        </ul>
+
+        <ul class="photos">
+          <!-- .photos — Grid №2: три фото 440×520. Любое количество <li> раскладывается само -->
+          <li class="photo">
+            <!-- ВСТАВЬ КАРТИНКУ №1 — фото слева (Rectangle 19 в Figma): img/tariffs-photo-1.jpg, размер 440×520 -->
+            <img src="img/tariffs-photo-1.jpg" alt="Гость с мопсом на коленях">
+          </li>
+          <li class="photo">
+            <!-- ВСТАВЬ КАРТИНКУ №2 — фото по центру (Rectangle 20 в Figma): img/tariffs-photo-2.jpg, размер 440×520 -->
+            <img src="img/tariffs-photo-2.jpg" alt="Мопс с картонными усами">
+          </li>
+          <li class="photo">
+            <!-- ВСТАВЬ КАРТИНКУ №3 — фото справа (Rectangle 18 в Figma): img/tariffs-photo-3.jpg, размер 440×520 -->
+            <img src="img/tariffs-photo-3.jpg" alt="Мопс на руках у гостя">
+          </li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         ТАРИФЫ (коричневый фон): заголовок и три карточки
+         ============================================================== -->
+    <section class="plans" id="tariffs" aria-labelledby="plans-title">
+      <div class="container plans__inner">
+        <h2 class="h2 plans__title" id="plans-title">тарифы</h2>
+
+        <div class="plans__grid">
+          <!-- .plans__grid — Grid №3 (главная сетка задания): repeat(auto-fit, minmax(min(100%, 300px), 1fr)).
+               Чтобы добавить тариф — просто скопируй целую <article class="plan"> -->
+
+          <article class="plan">
+            <!-- .plan — карточка. Внутри СВОЯ вложенная сетка из 4 строк: фото / название+цена / текст / кнопка -->
+            <div class="plan__media">
+              <!-- ВСТАВЬ КАРТИНКУ №4 — «Входной билет»: img/tariff-entry.jpg, размер 440×265 -->
+              <img src="img/tariff-entry.jpg" alt="Гость с мопсом — входной билет">
+            </div>
+            <div class="plan__head">
+              <h3 class="p3 plan__name">Входной<br>билет</h3>
+              <p class="plan__price">1500р</p>
+            </div>
+            <p class="p2 plan__text">Проведите с нашими мопсами один час выбрав любой интервал времени! Приходите утром, уходите вечером, когда насытитесь общением. Чай, кофе и сладости на протяжении всего дня включены.</p>
+            <a class="btn plan__btn" href="booking.html?tariff=entry">Выбрать</a>
+          </article>
+
+          <article class="plan">
+            <div class="plan__media">
+              <!-- ВСТАВЬ КАРТИНКУ №5 — «Час радости»: img/tariff-happy.jpg, размер 440×265 -->
+              <img src="img/tariff-happy.jpg" alt="Гость играет с мопсом — час радости">
+            </div>
+            <div class="plan__head">
+              <h3 class="p3 plan__name">Час<br>радости</h3>
+              <p class="plan__price">1000р</p>
+            </div>
+            <p class="p2 plan__text">Прекрасный вариант для первого визита: целый час вы сможете играть с мопсами и делать потрясающие фото. В стоимость уже включены ароматный чай, кофе, сладости и помощь нашего администратора.</p>
+            <a class="btn plan__btn" href="booking.html?tariff=happy">Выбрать</a>
+          </article>
+
+          <article class="plan">
+            <div class="plan__media">
+              <!-- ВСТАВЬ КАРТИНКУ №6 — «Семейный билет»: img/tariff-family.jpg, размер 440×265 -->
+              <img src="img/tariff-family.jpg" alt="Семья с мопсами — семейный билет">
+            </div>
+            <div class="plan__head">
+              <h3 class="p3 plan__name">Семейный<br>билет</h3>
+              <p class="plan__price">1200р</p>
+            </div>
+            <p class="p2 plan__text">Приходите всей семьей или соберите компанию до 4 человек! Мы подготовили общий билет на час общения с мопсами. Вкусный чай, кофе, сладости и знакомство с собаками для всех гостей уже в стоимости.</p>
+            <a class="btn plan__btn" href="booking.html?tariff=family">Выбрать</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         ПОЛОСА-ПРИГЛАШЕНИЕ (светлый фон)
+         ============================================================== -->
+    <section class="invite" aria-label="Приглашение">
+      <div class="container">
+        <p class="p1 invite__text">приходите к нам в гости :)</p>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==================================================================
+       FOOTER — подвал. Grid №4: три группы раскладываются сами
+       ================================================================== -->
+  <footer class="footer" id="contacts">
+    <div class="container footer__inner">
+      <!-- .footer__inner переопределён в tariffs.css: теперь это Grid, а не flex -->
+
+      <div class="footer__col">
+        <p class="p3 footer__title">МопсиКофе</p>
+        <p class="p2 footer__about">Место, где храпят мопсы, а время останавливается</p>
+      </div>
+
+      <div class="footer__socials">
+        <!-- ВСТАВЬ КАРТИНКУ №7 — иконка Telegram: img/social-telegram.jpg, 95×95 -->
+        <a class="footer__social" href="#" aria-label="Telegram"><img src="img/social-telegram.jpg" alt="Telegram"></a>
+        <!-- ВСТАВЬ КАРТИНКУ №8 — иконка ВКонтакте: img/social-vk.jpg, 95×95 -->
+        <a class="footer__social" href="#" aria-label="ВКонтакте"><img src="img/social-vk.jpg" alt="ВКонтакте"></a>
+      </div>
+
+      <address class="footer__col footer__contacts">
+        <p class="p3 footer__title">Контакты</p>
+        <a class="p2 footer__contact" href="tel:+89090508682">+ 8 (909) 050 86 82</a>
+        <a class="p2 footer__contact" href="tel:+89124539640">+ 8 (912) 453 96 40</a>
+        <a class="p2 footer__contact footer__mail" href="mailto:mopsik0fe@mail.ru">mopsik0fe@mail.ru</a>
+      </address>
+    </div>
+  </footer>
+
+</body>
+</html>

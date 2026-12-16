@@ -1,0 +1,65 @@
+/* Цвета и размеры текста беру из style.css, чтобы страницы сочетались. */
+.booking-main { max-width: 1160px; padding: 40px 16px 64px; }
+.booking .footer { margin-top: 0; }
+.booking .footer__socials { gap: 16px; }
+.booking .footer__social { border-radius: 8px; }
+/* Сетка Bootstrap сама меняет количество колонок. Задаю только промежутки. */
+.booking-row { --bs-gutter-x: 24px; --bs-gutter-y: 24px; }
+.steps { gap: 8px; margin-bottom: 40px; padding: 16px 24px; background: rgba(220, 132, 134, .55); border-radius: 16px; }
+.step { padding: 16px 24px; border-radius: 16px; background: var(--cream); color: var(--brown); }
+.step[aria-current="step"] { background: var(--brown); color: var(--cream); }
+.step:disabled { cursor: default; }
+.step:not(:disabled):hover { text-decoration: underline; }
+/* Не фиксирую высоту: если текст переносится, карточка растёт. */
+.booking-card { min-width: 0; min-height: 480px; background: var(--pink); color: var(--cream); border-radius: 16px; padding: 16px 32px; }
+.booking-card h2 { margin-bottom: 24px; }
+.booking-card h3 { margin-top: 16px; }
+.choices { gap: 24px; }
+.choice { background: var(--cream); color: var(--brown); border-radius: 8px; padding: 16px; }
+.choice:hover:not(:disabled) { text-decoration: underline; }
+.choice[aria-pressed="true"] { background: var(--brown); color: var(--cream); }
+.choice:disabled { opacity: .45; cursor: default; }
+.tariff-choice { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-radius: 16px; padding: 16px 32px; text-align: left; }
+.price { font-family: var(--font-price); color: var(--pink); white-space: nowrap; }
+.choice[aria-pressed="true"] .price { color: var(--cream); }
+.month-bar { gap: 8px; margin-bottom: 8px; }
+.month-arrow { padding: 8px 16px; }
+/* Семь одинаковых ячеек в строке. 48px — шесть промежутков по 8px. */
+.calendar { gap: 8px; }
+.calendar > * { flex: 0 0 calc((100% - 48px) / 7); min-width: 0; text-align: center; padding: 8px 0; }
+.calendar .choice { min-height: 48px; }
+.times { gap: 8px; }
+.times .choice { flex: 1 1 28%; min-width: 72px; min-height: 80px; }
+.order-card { gap: 8px; }
+.order-line { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; overflow-wrap: anywhere; }
+.booking input, .booking select { background: var(--cream); color: var(--brown); border: 0; border-radius: 8px; padding: 8px 16px; font: inherit; max-width: 100%; }
+.booking input { display: block; width: 100%; margin-top: 8px; min-height: 56px; }
+.booking input[aria-invalid="true"] { outline: 2px solid var(--brown); }
+.booking :focus-visible { outline: 2px solid var(--brown); outline-offset: 2px; }
+.booking .header :focus-visible, .booking .footer :focus-visible { outline-color: var(--pink); }
+.field-error, .stage-error { color: var(--brown); font-weight: 700; }
+.field-error:not(:empty), .stage-error:not(:empty) { display: block; margin-top: 8px; }
+.actions { gap: 8px; padding-top: 24px; }
+.actions .btn { flex: 0 1 auto; padding: 16px 32px; }
+.actions { justify-content: center; }
+.booking-next { background: var(--brown); color: var(--cream); }
+.booking .booking-next:hover, .booking .booking-next:active { background: var(--brown); color: var(--cream); }
+/* Bootstrap добавляет затемнение сам. Здесь только внешний вид окна. */
+.success-content { background: var(--brown); color: var(--cream); border-radius: 16px; padding: 32px; gap: 24px; align-items: center; border: 0; }
+.success-content h2, .success-accent, .success-content .btn { color: var(--pink); }
+.booking [hidden] { display: none !important; }
+/* У Bootstrap класс .nav тоже flex; оставляю меню в общей шапке. */
+.booking .nav { min-width: 0; max-width: 100%; }
+.booking .nav__list { margin: 0; padding: 0; }
+.booking .header .nav { display: block; }
+.booking .footer__contacts { overflow-wrap: anywhere; }
+.booking .footer__socials { flex-wrap: wrap; }
+.booking .times .choice { padding-inline: 8px; }
+.booking .step { max-width: 100%; }
+.booking .tariff-choice { padding-inline: 16px; }
+.booking .btn:active { text-decoration: underline; }
+
+/* Счётчик: маленькие кнопки со скруглением 8, число между ними. */
+.visitor-counter { gap: 8px; }
+.visitor-counter .choice { padding: 8px; min-width: 32px; }
+.visitor-counter output { min-width: 24px; text-align: center; }

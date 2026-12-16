@@ -1,0 +1,673 @@
+/* =========================================================================
+   1. ШРИФТЫ
+   ========================================================================= */
+@font-face {
+  font-family: "Good News SHA";                              /* имя, под которым шрифт будет доступен в CSS */
+  src: local("Good News SHA"),                               /* 1) ищем установленный в системе */
+       local("GoodNewsSHA"),                                 /* 2) то же, другое написание имени */
+       url("../fonts/GoodNewsSHA.otf") format("opentype");      /* файл OTF из моей папки fonts */
+  font-weight: 400;                                          /* начертание Regular */
+  font-display: swap;                                        /* пока шрифт грузится — показываем запасной */
+}
+@font-face {
+  font-family: "Advaken Sans";                               /* шрифт цен «1500р» из макета */
+  src: local("Advaken Sans Expanded"),                       /* ищем в системе по полному имени */
+       local("Advaken Sans"),                                /* и по короткому */
+       url("../fonts/AdvakenSans-Expanded.woff2") format("woff2"),
+       url("../fonts/AdvakenSans-Expanded.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+
+/* =========================================================================
+   2. FOUNDATION — все значения из Figma лежат в переменных.
+   Меняешь здесь — меняется на всей странице.
+   ========================================================================= */
+:root {
+  /* --- Цвета (Fill в Figma) --- */
+  --cream: #F9E9DC;                    /* светлый фон страницы */
+  --brown: #59463D;                    /* тёмный: шапка, футер, секции, текст */
+  --pink:  #DC8486;                    /* акцент: hero, кнопки, карточки */
+  --white: #FFFFFF;                    /* белый текст на розовом и в футере */
+  --star:  #FFD54A;                    /* жёлтые звёзды в отзывах */
+
+  /* --- Шаг отступов (Auto Layout → gap / padding) --- */
+  --space-8:   8px;
+  --space-16:  16px;
+  --space-24:  24px;
+  --space-40:  40px;
+  --space-64:  64px;
+  --space-104: 104px;
+  --space-152: 152px;
+
+  /* --- Подушка внутри блоков (padding в Figma) --- */
+  --pad-x: 32px;                       /* слева и справа */
+  --pad-y: 16px;                       /* сверху и снизу */
+
+  /* --- Скругление (Radius в Figma) --- */
+  --radius: 16px;                      /* одно значение на весь сайт */
+
+  /* --- Шрифты --- */
+  --font-heading: "Good News SHA", "Montserrat Alternates", sans-serif;  /* заголовки */
+  --font-alt:     "Montserrat Alternates", sans-serif;                   /* п1 и р3 (кнопки, названия) */
+  --font-body:    "Montserrat", sans-serif;                              /* п2 — основной текст */
+  --font-price:   "Advaken Sans", "Montserrat Alternates", sans-serif;   /* цены */
+
+  /* --- Размеры текста. clamp(мин, плавное, макс):
+         макс — размер из Figma (1920px), мин — чтобы читалось на телефоне,
+         среднее значение зависит от ширины окна (vw = 1% ширины окна) --- */
+  --fs-h1: clamp(40px, 9.5vw, 128px);  /* Заголовок1 — 128px в Figma */
+  --fs-h2: clamp(32px, 6vw, 96px);     /* заголовок2 — 96px в Figma */
+  --fs-p1: clamp(18px, 1.5vw, 28px);   /* п1 — 28px в Figma */
+  --fs-p3: clamp(18px, 1.25vw, 24px);  /* р3 — 24px в Figma */
+  --fs-p2: clamp(16px, 1.05vw, 20px);  /* п2 — 20px в Figma */
+
+  /* --- Контейнер ---
+     Боковые поля: на 1920px = 281px (как в Figma), на узких экранах плавно
+     уменьшаются до 16px. Формула: 24vw - 144px, зажатая между 16 и 281. */
+  --side: clamp(16px, 24vw - 144px, 281px);
+}
+
+
+/* =========================================================================
+   3. СБРОС И БАЗА
+   ========================================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;              /* padding и border входят в ширину — как в Figma */
+  margin: 0;                           /* убираем стандартные отступы браузера */
+  padding: 0;                          /* и внутренние поля */
+}
+
+body {
+  display: flex;                       /* body — вертикальная колонка из header / main / footer */
+  flex-direction: column;              /* элементы идут сверху вниз */
+  min-height: 100vh;                   /* страница не ниже окна: футер прижат вниз даже на короткой странице */
+  background: var(--cream);            /* фон страницы */
+  color: var(--brown);                 /* цвет текста по умолчанию */
+  font-family: var(--font-body);       /* шрифт по умолчанию — Montserrat */
+  font-size: var(--fs-p2);             /* размер по умолчанию — «п2» */
+  line-height: normal;                 /* межстрочный Auto, как в Figma */
+}
+
+main {
+  flex: 1;                             /* main занимает всё свободное место между шапкой и футером */
+}
+
+img {
+  display: block;                      /* убирает лишний зазор под картинкой */
+  width: 100%;                         /* картинка занимает всю ширину своего блока */
+  height: 100%;                        /* и всю высоту (высоту задаёт блок-обёртка через aspect-ratio) */
+  object-fit: cover;                   /* картинка обрезается по краям, но не искажается */
+}
+
+a {
+  color: inherit;                      /* ссылки наследуют цвет текста */
+  text-decoration: none;               /* без подчёркивания (оно появляется при hover) */
+}
+
+address {
+  font-style: normal;                  /* <address> по умолчанию курсивный — отключаем */
+}
+
+ul {
+  list-style: none;                    /* убираем маркеры у списка меню */
+}
+
+button {
+  font: inherit;                       /* кнопка берёт шрифт страницы */
+  color: inherit;                      /* и цвет */
+  border: 0;                           /* без рамки браузера */
+  background: none;                    /* без серого фона браузера */
+  cursor: pointer;                     /* курсор-рука */
+}
+
+:focus-visible {
+  outline: 3px solid var(--pink);      /* видимая рамка при навигации клавиатурой (требование задания) */
+  outline-offset: 3px;                 /* рамка чуть отступает от элемента */
+}
+
+h1, h2, h3 {
+  font-weight: 400;                    /* заголовки без браузерного жирного: жирность задаёт шрифт */
+  overflow-wrap: anywhere;             /* длинное слово на узком экране переносится, а не вылезает за край */
+}
+
+
+/* =========================================================================
+   4. ОБЩИЕ КЛАССЫ
+   ========================================================================= */
+
+/* --- Контейнер: «общая область контента» из Figma (1360px на 1920) --- */
+.container {
+  width: 100%;                         /* занимает всю ширину окна… */
+  max-width: 1922px;                   /* …но не шире 1922px (1360 контента + 2×281 поля) */
+  margin-inline: auto;                 /* на очень широких экранах центрируется */
+  padding-inline: var(--side);         /* боковые поля из переменной --side */
+}
+
+/* --- Типографика (стили текста из Figma) --- */
+.h1 { font-family: var(--font-heading); font-size: var(--fs-h1); line-height: 1; }  /* Заголовок1 */
+.h2 { font-family: var(--font-heading); font-size: var(--fs-h2); line-height: 1; }  /* заголовок2 */
+.p1 { font-family: var(--font-alt);     font-size: var(--fs-p1); }                  /* п1 */
+.p2 { font-family: var(--font-body);    font-size: var(--fs-p2); }                  /* п2 */
+.p3 { font-family: var(--font-alt);     font-size: var(--fs-p3); font-weight: 700; }/* р3 (жирный) */
+
+/* --- Кнопка (Frame 32/33/34 из Figma) --- */
+.btn {
+  display: inline-flex;                /* кнопка — flex-контейнер: текст (и стрелка) в одну строку */
+  align-items: center;                 /* по вертикали по центру */
+  justify-content: center;             /* по горизонтали по центру */
+  gap: var(--pad-x);                   /* между текстом и стрелкой 32px */
+  padding: var(--pad-y) var(--pad-x);  /* подушка: 16 сверху/снизу, 32 слева/справа */
+  border-radius: var(--radius);        /* скругление 16 */
+  background: var(--cream);            /* светлая кнопка */
+  color: var(--brown);                 /* коричневый текст */
+  font-family: var(--font-alt);        /* Montserrat Alternates */
+  font-size: var(--fs-p3);             /* 24px в Figma */
+  font-weight: 700;                    /* жирный */
+  text-align: center;                  /* текст по центру, если перенёсся */
+}
+.btn:hover {
+  text-decoration: underline;          /* состояние hover из Figma: подчёркивание */
+  text-decoration-thickness: 10%;      /* толщина линии 10%, как в Figma */
+}
+.btn--pink {
+  background: var(--pink);             /* розовая кнопка (Frame 34/35 в Figma) */
+  color: var(--cream);                 /* светлый текст */
+}
+.btn svg {
+  flex: none;                          /* стрелка не сжимается */
+  width: 27px;                         /* размер стрелки из Figma */
+  height: 12px;
+}
+
+/* --- Блок под картинку: держит форму и обрезает по скруглению ---
+   Размер задаётся через aspect-ratio (пропорции), поэтому картинка
+   не искажается и страница не «прыгает» при загрузке. */
+.media {
+  overflow: hidden;                    /* срезает углы картинки по border-radius */
+  border-radius: var(--radius);        /* скругление 16 */
+  background: rgba(249, 233, 220, .35);/* бледная заглушка, пока картинки нет */
+}
+/* Фото из Figma выгружены с уже вшитыми скруглёнными углами — по углам остаются белые
+   «пятна». Слегка увеличиваем фото (scale) — блок с overflow:hidden срезает лишнее вместе с белыми углами.
+   Значение --zoom можно менять под каждое фото. */
+.media img,
+.slider__viewport img {
+  transform: scale(var(--zoom, 1.1));  /* увеличение фото; по умолчанию на 10% */
+}
+.about__media { --zoom: 1.1; }         /* большое фото «О нас» */
+.tariff__media { --zoom: 1.15; }       /* фото тарифов */
+.pug__media { --zoom: 1.06; }          /* фото мопсов */
+.slider__viewport { --zoom: 1.06; }    /* слайдер в первом экране */
+
+
+/* =========================================================================
+   5. HEADER (шапка)
+   Логотип + навигация + кнопка «Бронь». Всё в одной flex-строке,
+   при нехватке места пункты переносятся на следующую строку сами.
+   ========================================================================= */
+.header {
+  position: sticky;                    /* шапка «прилипает» к верху при прокрутке (это не абсолютное позиционирование) */
+  top: 0;                              /* прилипает к самому верху окна */
+  z-index: 10;                         /* лежит поверх остального контента */
+  background: var(--brown);            /* коричневый фон на всю ширину окна */
+}
+.header__inner {
+  display: flex;                       /* логотип и меню — в строку */
+  flex-wrap: wrap;                     /* если не помещается — меню уходит под логотип */
+  align-items: center;                 /* всё по вертикали по центру */
+  column-gap: 21px;                    /* промежуток логотип → меню (в Figma 21px) */
+  row-gap: var(--space-8);             /* промежуток между строками при переносе */
+  padding-block: 3px;                  /* шапка 61px высотой: логотип 55 + 3 + 3 */
+}
+.logo {
+  flex: none;                          /* логотип не сжимается */
+  width: 94px;                         /* размер логотипа из Figma */
+}
+.logo__img {
+  height: auto;                        /* высота по пропорциям логотипа */
+  object-fit: contain;                 /* логотип целиком, без обрезки */
+}
+.logo__img--hover {
+  display: none;                       /* вторая картинка (logo2.png) по умолчанию скрыта */
+}
+.logo:hover .logo__img--default,
+.logo:focus-visible .logo__img--default {
+  display: none;                       /* при наведении мыши или фокусе с клавиатуры прячем обычное лого... */
+}
+.logo:hover .logo__img--hover,
+.logo:focus-visible .logo__img--hover {
+  display: block;                      /* ...и показываем второе. Курсор ушёл — правила перестают работать, лого возвращается */
+}
+.logo:focus-visible {
+  outline: 2px solid var(--pink);      /* видимый фокус для клавиатуры (требование задания) */
+  outline-offset: 2px;                 /* небольшой зазор вокруг лого */
+  border-radius: var(--radius);        /* рамка фокуса со скруглением 16 */
+}
+.nav__list {
+  display: flex;                       /* пункты меню — в строку */
+  flex-wrap: wrap;                     /* на узком экране пункты переносятся */
+  align-items: center;                 /* по центру по вертикали */
+  column-gap: clamp(16px, 5.4vw, 104px);/* промежуток между пунктами: 104px в Figma, на узких — меньше */
+  row-gap: var(--space-8);             /* при переносе строки близко друг к другу */
+}
+.nav__link {
+  font-family: var(--font-alt);        /* Montserrat Alternates */
+  font-size: var(--fs-p3);             /* 24px в Figma */
+  font-weight: 700;                    /* жирный */
+  color: var(--cream);                 /* состояние Default: светлый текст */
+}
+.nav__link:hover {
+  text-decoration: underline;          /* состояние hover: подчёркивание */
+}
+.nav__link--active {
+  color: var(--pink);                  /* состояние active: розовый (текущая страница) */
+}
+.nav__book {
+  padding: var(--space-8) var(--space-24); /* подушка кнопки «Бронь»: 8 / 24 */
+  border-radius: var(--radius);        /* скругление 16 */
+  background: var(--cream);            /* светлая кнопка */
+  color: var(--pink);                  /* розовый текст */
+}
+.nav__book:hover {
+  text-decoration: underline;          /* hover: подчёркивание */
+}
+
+
+/* =========================================================================
+   6. HERO (первый экран)
+   Заголовок сверху, под ним в строку: текст слева и слайдер справа.
+   Когда места мало — слайдер переносится под текст (flex-wrap).
+   ========================================================================= */
+.hero {
+  margin-top: var(--space-24);         /* зазор между шапкой и розовым блоком (в Figma 25) */
+  background: var(--pink);             /* розовый фон на всю ширину */
+  color: var(--white);                 /* белый текст */
+}
+.hero__inner {
+  display: flex;                       /* заголовок и ряд под ним — друг под другом… */
+  flex-direction: column;              /* …колонкой */
+  gap: var(--space-8);                 /* небольшой зазор между заголовком и рядом */
+  padding-block: clamp(32px, 5vw, 80px) clamp(32px, 4vw, 75px); /* поля сверху 80 и снизу 75 в Figma */
+}
+.hero__title {
+  color: var(--cream);                 /* светлый заголовок */
+}
+.hero__layout {
+  display: flex;                       /* текст и слайдер — в строку */
+  flex-wrap: wrap;                     /* не помещаются — слайдер уходит вниз */
+  align-items: stretch;                /* обе колонки одной высоты */
+  gap: var(--space-24);                /* промежуток между колонками (в Figma 20) */
+}
+.hero__content,
+.hero__media {
+  flex: 1 1 420px;                     /* grow 1: делят место поровну; shrink 1: могут сжиматься; basis 420: перенос, когда меньше 420 */
+  min-width: 0;                        /* разрешает колонке сжиматься меньше содержимого (нет выхода за край) */
+}
+.hero__content {
+  display: flex;                       /* внутри колонки текст и кнопка — друг под другом */
+  flex-direction: column;              /* вертикальная колонка */
+  justify-content: space-between;      /* текст сверху, кнопка прижата вниз (как в Figma) */
+  align-items: flex-start;             /* кнопка не растягивается на всю ширину */
+  gap: var(--space-24);                /* минимальный зазор между текстом и кнопкой */
+}
+
+/* --- Слайдер: стрелки по краям картинки, всё на Flexbox --- */
+.slider {
+  --arrow: clamp(44px, 4vw, 77px);     /* размер круглой стрелки: 77px в Figma */
+  display: flex;                       /* стрелка | картинка | стрелка — в строку */
+  align-items: center;                 /* стрелки по центру высоты */
+}
+.slider__viewport {
+  flex: 1 1 0;                         /* картинка занимает всё место между стрелками */
+  min-width: 0;                        /* может сжиматься */
+  aspect-ratio: 670 / 645;             /* пропорции слайда из Figma (670×645) */
+  border-radius: var(--radius);        /* скругление 16 */
+  overflow: hidden;                    /* обрезаем по скруглению */
+  background: var(--white);            /* белый фон, пока нет картинки */
+}
+.slider__viewport img[hidden] {
+  display: none;                       /* неактивные слайды скрыты */
+}
+.slider__btn {
+  z-index: 1;                          /* кнопка лежит поверх картинки (у flex-элементов z-index работает) */
+  flex: none;                          /* кнопка не сжимается */
+  display: flex;                       /* внутри — стрелка по центру */
+  align-items: center;
+  justify-content: center;
+  width: var(--arrow);                 /* круг: ширина = высота */
+  height: var(--arrow);
+  border-radius: 50%;                  /* круг */
+  background: var(--pink);             /* розовый круг */
+  color: var(--cream);                 /* светлая стрелка */
+}
+.slider__btn svg {
+  width: 40%;                          /* стрелка занимает 40% круга */
+  height: 40%;
+}
+.slider__btn--prev { margin-right: calc(var(--arrow) * -1); } /* «въезжает» на картинку слева: отрицательный отступ = своей ширине */
+.slider__btn--next { margin-left:  calc(var(--arrow) * -1); } /* и справа */
+
+
+/* =========================================================================
+   7. ТАРИФЫ (тёмная секция)
+   Три карточки в ряд, при нехватке места переносятся.
+   ========================================================================= */
+.tariffs {
+  margin-top: var(--space-64);         /* светлый зазор между hero и тарифами (в Figma 55) */
+  padding-block: var(--space-40) var(--space-64); /* поля секции: 40 сверху, 64 снизу */
+  background: var(--brown);            /* тёмный фон на всю ширину */
+  color: var(--cream);                 /* светлый текст */
+}
+.tariffs__inner {
+  display: flex;                       /* заголовок и список — друг под другом */
+  flex-direction: column;              /* колонка */
+  align-items: center;                 /* заголовок и список по центру */
+  gap: var(--space-40);                /* заголовок → карточки (в Figma 35) */
+}
+.tariffs__title {
+  text-align: center;                  /* заголовок по центру */
+}
+.tariffs__list {
+  display: flex;                       /* карточки — в строку */
+  flex-wrap: wrap;                     /* не помещаются — переносятся */
+  justify-content: center;             /* неполная последняя строка центрируется (осознанный выбор) */
+  gap: var(--space-40) 20px;           /* 40 между строками, 20 между карточками (в Figma 20) */
+  width: 100%;                         /* список занимает всю ширину контейнера */
+}
+.tariff {
+  flex: 1 1 280px;                     /* делят строку поровну, не уже 280 — иначе переносятся */
+  max-width: 440px;                    /* не шире 440 (размер из Figma): три карточки = 1360 с зазорами */
+  min-width: 0;                        /* можно сжиматься */
+  display: flex;                       /* внутри карточки всё — колонкой (вложенный flex) */
+  flex-direction: column;              /* картинка, название, текст, кнопка */
+  gap: var(--space-24);                /* промежуток внутри карточки */
+}
+.tariff__media {
+  aspect-ratio: 440 / 264;             /* пропорции картинки из Figma */
+  margin-bottom: var(--space-16);      /* к 24 добавляем 16 → 40 от картинки до названия, как в Figma */
+}
+.tariff__head {
+  display: flex;                       /* название слева, цена справа */
+  align-items: center;                 /* по центру по вертикали */
+  justify-content: space-between;      /* максимально разведены по краям */
+  gap: var(--space-16);                /* минимальный зазор между ними */
+}
+.tariff__price {
+  padding: var(--pad-y) var(--pad-x);  /* подушка 16 / 32 */
+  border-radius: var(--radius);        /* скругление 16 */
+  background: var(--pink);             /* розовая плашка */
+  color: var(--cream);                 /* светлый текст */
+  font-family: var(--font-price);      /* шрифт цен */
+  font-size: var(--fs-p1);             /* 28px в Figma */
+  white-space: nowrap;                 /* цена не переносится на две строки */
+}
+.tariff__text {
+  flex: 1;                             /* текст растягивается — кнопки во всех карточках на одном уровне */
+}
+.tariff__btn {
+  align-self: center;                  /* кнопка по центру карточки */
+}
+
+
+/* =========================================================================
+   8. О НАС
+   Текст слева и фото справа; на узком экране фото уходит под текст.
+   ========================================================================= */
+.about {
+  padding-block: var(--space-40);      /* поля сверху и снизу по 40 (в Figma 40) */
+}
+.about__layout {
+  display: flex;                       /* текст и фото — в строку */
+  flex-wrap: wrap;                     /* не помещаются — переносятся */
+  align-items: flex-start;             /* верх текста и верх фото на одной линии */
+  gap: var(--space-40);                /* промежуток 40 (в Figma 39) */
+}
+.about__text {
+  flex: 1 1 320px;                     /* занимает место, но не уже 320 */
+  max-width: 535px;                    /* ширина текстового столбца из Figma */
+  min-width: 0;                        /* может сжиматься */
+  display: flex;                       /* заголовок и абзацы — колонкой */
+  flex-direction: column;
+  gap: var(--space-24);                /* между абзацами 24 (в Figma пустая строка) */
+}
+.about__media {
+  flex: 1 1 320px;                     /* фото забирает всё остальное место (785px на 1920) */
+  min-width: 0;                        /* может сжиматься */
+  aspect-ratio: 785 / 783;             /* пропорции фото из Figma */
+}
+
+
+/* =========================================================================
+   9. ПОЛЕЗНО ЗНАТЬ (тёмная секция)
+   Две карточки «можно / нельзя» с большим воздухом между ними.
+   ========================================================================= */
+.rules {
+  padding-block: var(--space-40);      /* поля секции 40 сверху и снизу */
+  background: var(--brown);            /* тёмный фон */
+  color: var(--cream);                 /* светлый текст */
+}
+.rules__inner {
+  display: flex;                       /* всё содержимое — колонкой */
+  flex-direction: column;
+  align-items: center;                 /* по центру */
+  gap: var(--space-24);                /* базовый промежуток между блоками */
+  text-align: center;                  /* текст по центру */
+}
+.rules__subtitle {
+  margin-bottom: var(--space-40);      /* ещё +40 → до карточек 64 (в Figma 80) */
+}
+.rules__cards {
+  display: flex;                       /* две карточки — в строку */
+  flex-wrap: wrap;                     /* не помещаются — друг под другом */
+  justify-content: space-around;       /* свободное место поровну вокруг карточек: как в Figma (большой зазор между ними) */
+  gap: var(--space-24);                /* минимальный промежуток 24 */
+  width: 100%;                         /* на всю ширину контейнера */
+  margin-bottom: var(--space-16);      /* ещё +16 → 40 до примечания */
+}
+.rule-card {
+  flex: 1 1 340px;                     /* делят строку поровну, не уже 340 */
+  max-width: 440px;                    /* ширина карточки из Figma */
+  min-width: 0;                        /* может сжиматься */
+  display: flex;                       /* внутри — колонка: плашка и три текста */
+  flex-direction: column;
+  align-items: center;                 /* по центру */
+  gap: var(--space-40);                /* промежуток 40 (как в Figma) */
+  padding: var(--pad-x);               /* подушка 32 со всех сторон (в Figma 32) */
+  border-radius: var(--radius);        /* скругление 16 */
+  background: var(--cream);            /* светлая карточка */
+  color: var(--brown);                 /* тёмный текст */
+}
+.rule-card__tag {
+  padding: var(--pad-y) var(--pad-x);  /* подушка плашки 16 / 32 */
+  border-radius: var(--radius);        /* скругление 16 */
+  background: var(--pink);             /* розовая плашка */
+  color: var(--white);                 /* белый текст */
+}
+.rule-card--no p {
+  text-decoration: line-through;       /* в «нельзя» текст зачёркнут (как в Figma) */
+}
+.rules__note {
+  max-width: 1000px;                   /* строка примечания не слишком длинная */
+  font-family: var(--font-alt);        /* Montserrat Alternates */
+  font-size: var(--fs-p3);             /* 24px */
+  font-weight: 700;                    /* жирный */
+}
+.rules__btn {
+  margin-top: var(--space-24);         /* +24 → 64 до кнопки (в Figma 64) */
+}
+
+
+/* =========================================================================
+   10. МОПСЫ (карточки 2×2)
+   Карточки переносятся сами: 2 в ряд на широком экране, 1 — на узком.
+   ========================================================================= */
+.pugs {
+  padding-block: var(--space-40);      /* поля секции 40 */
+}
+.pugs__inner {
+  display: flex;                       /* заголовок и сетка — колонкой */
+  flex-direction: column;
+  gap: var(--space-24);                /* заголовок → карточки 24 (как в Figma) */
+}
+.pugs__list {
+  display: flex;                       /* карточки — в строку */
+  flex-wrap: wrap;                     /* переносятся */
+  justify-content: center;             /* неполный ряд центрируется */
+  gap: var(--space-40) 20px;           /* 40 между рядами, 20 между карточками (как в Figma) */
+}
+.pug {
+  flex: 1 1 450px;                     /* 450 — базовая ширина: на 1360 помещаются ровно две (3 уже нет) */
+  max-width: 670px;                    /* максимальная ширина из Figma */
+  min-width: 0;                        /* может сжиматься */
+  display: flex;                       /* внутри — колонка */
+  flex-direction: column;              /* фото, имя, текст, кнопка */
+  align-items: center;                 /* имя и кнопка по центру */
+  gap: var(--space-16);                /* промежуток 16 (как в Figma) */
+  padding-bottom: var(--space-24);     /* низ карточки 24 */
+  border-radius: var(--radius);        /* скругление 16 */
+  overflow: hidden;                    /* фото обрезается по скруглению карточки */
+  background: var(--pink);             /* розовая карточка */
+}
+.pug__media {
+  align-self: stretch;                 /* фото на всю ширину карточки */
+  aspect-ratio: 670 / 440;             /* пропорции фото из Figma */
+  border-radius: 0;                    /* скругление даёт сама карточка (overflow hidden) */
+}
+.pug__name {
+  color: var(--brown);                 /* имя тёмным */
+}
+.pug__text {
+  align-self: stretch;                 /* текст на всю ширину карточки… */
+  padding-inline: clamp(24px, 7vw, 96px); /* …с полями: 96px в Figma, на узких меньше */
+  color: var(--cream);                 /* светлый текст */
+}
+.pug__btn {
+  margin-top: auto;                    /* кнопка прижата к низу — во всех карточках на одном уровне */
+}
+
+
+/* =========================================================================
+   11. ОТЗЫВЫ
+   Слева большой отзыв, справа два. На узком экране — друг под другом.
+   ========================================================================= */
+.reviews {
+  padding-block: var(--space-40);      /* поля секции 40 */
+}
+.reviews__inner {
+  display: flex;                       /* заголовок, подпись и ряд — колонкой */
+  flex-direction: column;
+  gap: var(--space-24);                /* базовый промежуток */
+}
+.reviews__head {
+  display: flex;                       /* заголовок и подпись — колонкой */
+  flex-direction: column;
+  align-items: center;                 /* по центру */
+  gap: var(--space-8);                 /* почти вплотную (в Figma 3px) */
+  margin-bottom: var(--space-16);      /* ещё +16 → до карточек 40 (как в Figma) */
+  text-align: center;                  /* текст по центру */
+}
+.reviews__subtitle {
+  color: var(--pink);                  /* подпись розовым */
+}
+.reviews__layout {
+  display: flex;                       /* большой отзыв и колонка справа — в строку */
+  flex-wrap: wrap;                     /* не помещаются — переносятся */
+  justify-content: center;             /* при переносе центрируются */
+  gap: var(--space-24) 9.5%;           /* промежуток между колонками 9.5% ширины (129px из 1360 в Figma) */
+}
+.reviews__big {
+  flex: 1 1 41%;                       /* 41% ширины — 560px из 1360 в Figma */
+  max-width: 560px;                    /* больше 560 не растёт */
+  min-width: 300px;                    /* и не уже 300 */
+}
+.reviews__col {
+  flex: 1 1 360px;                     /* правая колонка забирает остаток (671px на 1920) */
+  min-width: 0;                        /* может сжиматься */
+  display: flex;                       /* два отзыва — колонкой */
+  flex-direction: column;
+  gap: 32px;                           /* промежуток между правыми карточками (в Figma 32) */
+}
+.review {
+  display: flex;                       /* внутри — колонка: имя, текст, звёзды */
+  flex-direction: column;
+  align-items: center;                 /* по центру */
+  justify-content: center;             /* и по вертикали по центру */
+  gap: var(--space-16);                /* промежуток 16 */
+  padding: var(--pad-x) clamp(24px, 4vw, 56px); /* 32 сверху/снизу, 56 по бокам в Figma */
+  border-radius: var(--radius);        /* скругление 16 */
+  background: var(--brown);            /* тёмная карточка */
+  color: var(--cream);                 /* светлый текст */
+}
+.review--big {
+  justify-content: space-between;      /* имя сверху, звёзды снизу, текст между */
+  padding-inline: var(--pad-x);        /* у большой карточки боковая подушка 32 */
+}
+.reviews__col .review {
+  flex: 1;                             /* две правые карточки делят высоту поровну */
+  min-height: 200px;                   /* и не ниже 200 (296 в Figma на 1920) */
+}
+.review__text {
+  align-self: stretch;                 /* текст на всю ширину карточки */
+}
+.review__stars {
+  color: var(--star);                  /* жёлтые звёзды */
+  font-size: clamp(24px, 3vw, 40px);   /* размер звёзд 24–40px */
+  letter-spacing: 4px;                 /* воздух между звёздами */
+  line-height: 1;                      /* без лишней высоты */
+}
+
+
+/* =========================================================================
+   12. FOOTER (подвал)
+   Три группы: о нас — соцсети — контакты. На узком экране переносятся.
+   ========================================================================= */
+.footer {
+  margin-top: var(--space-40);         /* светлый зазор перед футером (в Figma 40) */
+  background: var(--brown);            /* тёмный фон */
+  color: var(--white);                 /* белый текст */
+}
+.footer__inner {
+  display: flex;                       /* три группы — в строку */
+  flex-wrap: wrap;                     /* не помещаются — переносятся */
+  justify-content: space-between;      /* первая слева, последняя справа, средняя по центру */
+  gap: var(--space-40);                /* промежуток между группами и строками */
+  padding-block: var(--space-40);      /* поля футера 40 сверху и снизу */
+}
+.footer__col {
+  display: flex;                       /* заголовок и строки — колонкой */
+  flex-direction: column;
+  gap: var(--space-16);                /* промежуток 16 */
+  min-width: 0;                        /* может сжиматься */
+}
+.footer__title {
+  color: var(--cream);                 /* заголовок группы светлым */
+}
+.footer__about {
+  max-width: 210px;                    /* ширина подписи из Figma */
+}
+.footer__socials {
+  display: flex;                       /* иконки соцсетей — в строку */
+  gap: 20px;                           /* промежуток 20 (как в Figma) */
+}
+.footer__social {
+  display: block;                      /* ссылка — блок под иконку */
+  width: 95px;                         /* размер иконки из Figma 95×95 */
+  height: 95px;
+  border-radius: var(--radius);        /* скругление 16 */
+  overflow: hidden;                    /* обрезаем по скруглению */
+  background: rgba(249, 233, 220, .35);/* заглушка, пока нет картинки */
+}
+.footer__contact:hover {
+  text-decoration: underline;          /* hover: подчёркивание */
+}
+.footer__mail {
+  text-decoration: underline;          /* почта подчёркнута всегда (как в Figma) */
+}
+
+/* Фиксирую размер логотипа, чтобы при наведении шапка не прыгала. */
+.logo { position: relative; height: 57px; display: block; }
+.logo .logo__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }

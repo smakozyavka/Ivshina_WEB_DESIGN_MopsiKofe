@@ -1,0 +1,142 @@
+<!DOCTYPE html> <!--1-->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бронь — Мопсикофе</title>
+  <!-- Подключаю Bootstrap первым, затем свои общие стили и стили брони. -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Montserrat+Alternates:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/booking.css">
+</head>
+<body class="booking">
+<header class="header"> <!--2-->
+    <div class="container header__inner">
+      <!-- .container — общая область контента, .header__inner — flex-строка -->
+
+      <a class="logo" href="index.html" aria-label="Мопсикофе — на главную">
+     
+        <img class="logo__img logo__img--default" src="img/logo1.png" alt="Мопсикофе" width="96" height="57"> <!-- обычное лого: img/logo1.png -->
+        <img class="logo__img logo__img--hover" src="img/logo2.png" alt="" width="96" height="57" aria-hidden="true"> <!-- лого при наведении: img/logo2.png -->
+      </a>
+
+      <nav class="nav" aria-label="Основное меню"> <!--3-->
+        <!-- <nav> — смысловой блок навигации -->
+        <ul class="nav__list">
+          <li><a class="nav__link" href="index.html">Главная</a></li>
+          <!--: розовый цвет для текущей страницы (состояние active из Figma) -->
+          <li><a class="nav__link" href="tariffs.html">Тарифы</a></li>
+          <li><a class="nav__link" href="index.html#contacts">Адрес</a></li>
+          <li><a class="nav__link" href="index.html#rules">Правила</a></li>
+          <li><a class="nav__link" href="gallery.html">Галерея</a></li>
+          <li><a class="nav__link nav__book nav__link--active" aria-current="page" href="booking.html">Бронь</a></li>
+          <!-- Бронь — кнопка со светлым фоном и розовым текстом -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+<main class="booking-main container-fluid"> <!--4-->
+  <!-- Все четыре этапа находятся здесь, на одной странице. -->
+  <h1 class="visually-hidden">Бронирование билета</h1>
+  <div class="steps d-flex flex-wrap justify-content-between" role="group" aria-label="Этапы бронирования"> <!--5-->
+      <button class="step p3" type="button" data-step="0">Тариф</button>
+      <button class="step p3" type="button" data-step="1">Дата</button>
+      <button class="step p3" type="button" data-step="2">Время</button>
+      <button class="step p3" type="button" data-step="3">Контакты</button>
+  </div>
+  <div class="row booking-row"> <!--6-->
+    <div class="col-12 col-lg-7 d-flex">
+      <section class="booking-card w-100" aria-label="Данные брони">
+        <div class="stage" id="stage-0"> <!--7-->
+          <h2 class="p3">Выберите тариф</h2>
+          <div class="d-flex flex-column choices">
+            <button type="button" class="choice tariff-choice p1" data-tariff="entry" data-name="Входной билет" data-price="1500"><span>Входной билет</span><span class="price">1500 ₽</span></button>
+            <button type="button" class="choice tariff-choice p1" data-tariff="happy" data-name="Час радости" data-price="1000"><span>Час радости</span><span class="price">1000 ₽</span></button>
+            <button type="button" class="choice tariff-choice p1" data-tariff="family" data-name="Семейный билет" data-price="1200"><span>Семейный билет</span><span class="price">1200 ₽</span></button>
+          </div>
+        </div>
+        <div class="stage" id="stage-1" hidden><!--8-->
+          <h2 class="p3">Выберите дату</h2>
+          <div class="d-flex align-items-center justify-content-between month-bar">
+            <button type="button" class="choice month-arrow" id="prev-month" aria-label="Предыдущий месяц">‹</button>
+            <span class="p3" id="month"></span>
+            <button type="button" class="choice month-arrow" id="next-month" aria-label="Следующий месяц">›</button>
+          </div>
+          <div class="calendar d-flex flex-wrap" id="calendar"></div>
+        </div>
+        <div class="stage" id="stage-2" hidden><!--9-->
+          <h2 class="p3">Выберите время</h2>
+          <!-- Кнопки времени создаю в JS, чтобы не повторять одинаковую разметку. -->
+          <div class="times d-flex flex-wrap" id="times"></div>
+        </div>
+        <div class="stage" id="stage-3" hidden><!--10-->
+          <h2 class="p3">Введите свои данные</h2>
+          <form id="contacts-form" novalidate class="d-flex flex-column choices">
+            <div><label for="name">Ваше имя</label><input id="name" name="name" autocomplete="name" placeholder="Введите ваше имя" required><small class="field-error" id="name-error" aria-live="polite"></small></div>
+            <div><label for="phone">Номер телефона</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Введите номер телефона" required><small class="field-error" id="phone-error" aria-live="polite"></small></div>
+            <div><label for="email">Почта</label><input id="email" name="email" type="email" autocomplete="email" placeholder="Введите вашу почту" required><small class="field-error" id="email-error" aria-live="polite"></small></div>
+          </form>
+        </div>
+        <p id="stage-error" class="stage-error" role="alert"></p>
+      </section>
+    </div>
+    <div class="col-12 col-lg-5 d-flex"> <!--11-->
+      <!-- Правая карточка одна и та же, меняю только текст в ней. -->
+      <aside class="booking-card order-card w-100 d-flex flex-column">
+        <h2 class="p3">Ваш заказ</h2>
+        <h3 class="p3">Билеты</h3>
+        <div class="order-line"><span id="order-tariff">—</span><span id="order-price">—</span></div>
+        <h3 class="p3">Детали визита</h3>
+        <div class="order-line"><span>Дата</span><span id="order-date">—</span></div>
+        <div class="order-line"><span>Время</span><span id="order-time">—</span></div>
+<!--12-->
+        <div class="order-line"><span>Посетители</span><!-- Меняю количество кнопками, а итог считаю в JS. --><div class="visitor-counter d-flex align-items-center"><button type="button" class="choice" id="minus" aria-label="Уменьшить количество">−</button><output id="visitors" aria-live="polite">1</output><button type="button" class="choice" id="plus" aria-label="Увеличить количество">+</button></div></div>
+        <div class="d-flex flex-wrap actions mt-auto"><!--13-->
+          <button type="button" id="back" class="btn" hidden>Назад</button>
+          <button type="button" id="continue" class="btn booking-next">Продолжить →</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+<!--14-->
+    <div class="container footer__inner">
+      <!-- footer__inner — flex-строка: три группы, space-between разводит их по краям и центру -->
+
+      <div class="footer__col">
+        <p class="p3 footer__title">МопсиКофе</p>
+        <p class="p2 footer__about">Место, где храпят мопсы, а время останавливается</p>
+      </div>
+
+      <div class="footer__socials">
+        <a class="footer__social" href="#" aria-label="Telegram"><img src="img/social-telegram.jpg" alt="Telegram"></a>
+        <a class="footer__social" href="#" aria-label="ВКонтакте"><img src="img/social-vk.jpg" alt="ВКонтакте"></a>
+      </div>
+
+      <address class="footer__col footer__contacts">
+        <!-- <address> — смысловой тег для контактов; font-style нормализуем ниже -->
+        <p class="p3 footer__title">Контакты</p>
+        <a class="p2 footer__contact" href="tel:+89090508682">+ 8 (909) 050 86 82</a>
+        <a class="p2 footer__contact" href="tel:+89124539640">+ 8 (912) 453 96 40</a>
+        <a class="p2 footer__contact footer__mail" href="mailto:mopsik0fe@mail.ru">mopsik0fe@mail.ru</a>
+      </address>
+    </div>
+  </footer>
+<!-- Модальное окно Bootstrap лежит поверх формы, а не заменяет её. -->
+<div class="modal fade" id="success" tabindex="-1" role="dialog" aria-labelledby="success-title" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content success-content text-center">
+            <h2 id="success-title" class="p1">Успешная бронь</h2>
+            <p class="p3">Ваша бронь прошла успешно</p>
+            <p>Не забудьте ознакомиться с нашими правилами и советами</p>
+            <p class="p3 success-accent">Будем рады вас видеть!</p>
+            <a class="btn" href="index.html">На главную</a>
+        </div>
+    </div>
+</div>
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

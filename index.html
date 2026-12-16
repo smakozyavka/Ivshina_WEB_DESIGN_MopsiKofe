@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<!-- Объявляем, что это HTML5-документ -->
+<html lang="ru">
+<!-- lang="ru": язык страницы — русский -->
+<head>
+  <meta charset="utf-8">
+  <!-- Кодировка UTF-8 чтобы русские буквы не превращались в «кракозябры» -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Ширина страницы = ширине экрана. -->
+  <title>Мопсикофе — антикафе с мопсами</title>
+  <!-- Название вкладки браузера -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Две строки выше ускоряют загрузку шрифтов с Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Montserrat+Alternates:wght@400;700&display=swap" rel="stylesheet">
+  <!-- Подключаем Montserrat и Montserrat Alternates, начертания Regular 400 и Bold 700 -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Подключаем наш файл стилей (он лежит рядом с index.html) -->
+</head>
+<body>
+
+  <!-- ================================================================
+       HEADER — шапка сайта: логотип, навигация, кнопка «Бронь»
+       ================================================================ -->
+  <header class="header">
+    <div class="container header__inner">
+      <!-- .container — общая область контента, .header__inner — flex-строка -->
+
+      <a class="logo" href="index.html" aria-label="Мопсикофе — на главную">
+     
+        <img class="logo__img logo__img--default" src="img/logo1.png" alt="Мопсикофе" width="96" height="57"> <!-- обычное лого: img/logo1.png -->
+        <img class="logo__img logo__img--hover" src="img/logo2.png" alt="" width="96" height="57" aria-hidden="true"> <!-- лого при наведении: img/logo2.png -->
+      </a>
+
+      <nav class="nav" aria-label="Основное меню">
+        <!-- <nav> — смысловой блок навигации -->
+        <ul class="nav__list">
+          <li><a class="nav__link nav__link--active" href="index.html" aria-current="page">Главная</a></li>
+          <li><a class="nav__link" href="tariffs.html">Тарифы</a></li>
+          <li><a class="nav__link" href="index.html#contacts">Адрес</a></li>
+          <li><a class="nav__link" href="index.html#rules">Правила</a></li>
+          <li><a class="nav__link" href="gallery.html">Галерея</a></li>
+          <li><a class="nav__link nav__book" href="booking.html">Бронь</a></li>
+          <!-- Бронь — кнопка со светлым фоном и розовым текстом -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ==============================================================
+         HERO — первый экран: заголовок, текст, кнопка, слайдер
+         ============================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- aria-labelledby связывает секцию с её заголовком -->
+      <div class="container hero__inner">
+        <h1 class="h1 hero__title" id="hero-title">Мопсикофе</h1>
+        <!-- h1 — главный заголовок страницы, он на странице один -->
+
+        <div class="hero__layout">
+          <!-- hero__layout — flex-строка: слева текст, справа слайдер; при нехватке места слайдер переносится вниз -->
+
+          <div class="hero__content">
+            <p class="p1">
+              Мопсикофе — антикафе, где вас встретят не только чай и печенье, но и настоящие мопсы.
+              Приходите поиграть, пообниматься и просто отдохнуть от суеты: вы платите только за время,
+              а кофе, чай и сладости уже включены. Наши мопсы привыкли к гостям, любят внимание и всегда
+              рады новому знакомству.
+            </p>
+            <a class="btn" href="tariffs.html">
+              К тарифам
+              <svg width="27" height="12" viewBox="0 0 27 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h26M21 1l5 5-5 5"/></svg>
+              <!-- Стрелка нарисована прямо в HTML (SVG), поэтому её не нужно экспортировать картинкой -->
+            </a>
+          </div>
+
+          <div class="hero__media slider" id="slider" role="group" aria-label="Фотографии мопсов">
+              <button class="slider__btn slider__btn--prev" type="button" aria-label="Предыдущее фото">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8" /></svg>
+              </button>
+
+              <div class="slider__viewport">
+                  <!-- Слайдов четыре, виден один — остальные получают атрибут hidden, скрипт только листает фото, раскладку не меняет -->
+
+                  <img src="img/hero-1.jpg" alt="Мопс смотрит в камеру">
+                  <img src="img/hero-2.jpg" alt="Мопс отдыхает" hidden>
+                  <img src="img/hero-3.jpg" alt="Мопс в фотозоне" hidden>
+                  <img src="img/hero-4.jpg" alt="Мопс с гостями" hidden>
+              </div>
+
+              <button class="slider__btn slider__btn--next" type="button" aria-label="Следующее фото">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8" /></svg>
+              </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         ТАРИФЫ — тёмная секция, три одинаковые карточки
+         Сначала оформлена одна карточка (.tariff), остальные — её копии
+         ============================================================== -->
+    <section class="tariffs" id="tariffs" aria-labelledby="tariffs-title">
+      <div class="container tariffs__inner">
+        <h2 class="h2 tariffs__title" id="tariffs-title">тарифы</h2>
+
+        <div class="tariffs__list">
+          <!-- tariffs__list — flex-строка с переносом: три в ряд → две → одна -->
+
+          <article class="tariff">
+            <!-- <article> — самостоятельный блок-карточка -->
+            <div class="media tariff__media"><img src="img/tariff-entry.jpg" alt="Гости с мопсами на входном билете"></div>
+            <div class="tariff__head">
+              <h3 class="p3">Входной<br>билет</h3>
+              <span class="tariff__price">1500р</span>
+            </div>
+            <p class="p2 tariff__text">Проведите с нашими мопсами один час выбрав любой интервал времени! Приходите утром, уходите вечером, когда насытитесь общением. Чай, кофе и сладости на протяжении всего дня включены.</p>
+            <a class="btn tariff__btn" href="booking.html?tariff=entry">Выбрать</a>
+          </article>
+
+          <article class="tariff">
+            <div class="media tariff__media"><img src="img/tariff-happy.jpg" alt="Гость играет с мопсом в час радости"></div>
+            <div class="tariff__head">
+              <h3 class="p3">Час<br>радости</h3>
+              <span class="tariff__price">1000р</span>
+            </div>
+            <p class="p2 tariff__text">Прекрасный вариант для первого визита: целый час вы сможете играть с мопсами и делать потрясающие фото. В стоимость уже включены ароматный чай, кофе, сладости и помощь нашего администратора.</p>
+            <a class="btn tariff__btn" href="booking.html?tariff=happy">Выбрать</a>
+          </article>
+
+          <article class="tariff">
+            <div class="media tariff__media"><img src="img/tariff-family.jpg" alt="Семья с мопсами"></div>
+            <div class="tariff__head">
+              <h3 class="p3">Семейный<br>билет</h3>
+              <span class="tariff__price">1200р</span>
+            </div>
+            <p class="p2 tariff__text">Приходите всей семьей или соберите компанию до 4 человек! Мы подготовили общий билет на час общения с мопсами. Вкусный чай, кофе, сладости и знакомство с собаками для всех гостей уже в стоимости.</p>
+            <a class="btn tariff__btn" href="booking.html?tariff=family">Выбрать</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         О НАС — текст слева, фото справа
+         ============================================================== -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="container about__layout">
+        <!-- about__layout — flex-строка: текст и фото; на узком экране фото уходит под текст -->
+
+        <div class="about__text">
+          <h2 class="h2" id="about-title">О нас</h2>
+          <p class="p2">«МопсиКофе» — пространство, где любовь к животным встречается с комфортом.</p>
+          <p class="p2">Наша концепция родилась из простого наблюдения: люди хотят обнимать собак, но не всегда могут позволить себе содержание питомца. Мы решили эту задачу, создав антикафе, где главные звёзды — это наши обаятельные мопсы.</p>
+          <p class="p2">
+            <strong>Что делает нас особенными?</strong><br>
+            В первую очередь, это безопасность и забота. Мы уделяем огромное внимание здоровью и настроению наших собак. У каждой из них есть свой характер, расписание отдыха и личный «санитарный час» — перерыв между визитами гостей, во время которого в зале проводится полная дезинфекция и уборка. Наши сотрудники всегда находятся рядом и следят за тем, чтобы общение было безопасным и комфортным как для гостей, так и для животных.
+          </p>
+          <p class="p2">
+            <strong>Что входит в ваш визит?</strong><br>
+            Мы верим, что идеальный отдых не должен требовать доплат. Поэтому в стоимость входного билета уже включены: неограниченный доступ к чаю, кофе и сладостям, уютная фотозона с реквизитом, а также инструктаж по правилам взаимодействия с собаками.
+          </p>
+        </div>
+
+        <div class="media about__media"><img src="img/about.jpg" alt="Мопс рядом со стаканом кофе"></div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         ПОЛЕЗНО ЗНАТЬ — тёмная секция, правила «можно / нельзя»
+         ============================================================== -->
+    <section class="rules" id="rules" aria-labelledby="rules-title">
+      <div class="container rules__inner">
+        <h2 class="h2" id="rules-title">полезно знать</h2>
+        <p class="p3 rules__subtitle">Простые правила для людей и мопсов</p>
+
+        <div class="rules__cards">
+          <!-- rules__cards — flex-строка с justify-content: space-around: две карточки с воздухом между ними -->
+          <div class="rule-card">
+            <span class="p1 rule-card__tag">можно</span>
+            <p class="p2">Кормить животных предоставляемым антикафе кормом</p>
+            <p class="p2">Гладить и обнимать мопсов, если они сами подошли</p>
+            <p class="p2">Фотографироваться в фотозоне и сколько угодно снимать мопсов</p>
+          </div>
+          <div class="rule-card rule-card--no">
+            <span class="p1 rule-card__tag">нельзя</span>
+            <p class="p2">Кормить мопсов своей едой и лакомствами</p>
+            <p class="p2">Брать их на руки без разрешения, будить спящих, кричать и пугать</p>
+            <p class="p2">Приходить с простудой/сильной аллергией на шерсть</p>
+          </div>
+        </div>
+
+        <p class="rules__note">
+          Для контакта с животными правильно подбирайте гардероб.<br>
+          Подойдут:<br>
+          удлиненные рукава, штаны, брюки, джинсы из плотных тканей, спортивная одежда
+        </p>
+        <a class="btn btn--pink rules__btn" href="index.html#rules">Правила</a>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         МОПСЫ — четыре одинаковые карточки
+         ============================================================== -->
+    <section class="pugs" id="pugs" aria-labelledby="pugs-title">
+      <div class="container pugs__inner">
+        <h2 class="h2" id="pugs-title">познакомтесь с нашими мопсами поближе</h2>
+
+        <div class="pugs__list">
+          <!-- pugs__list — flex-строка с переносом: 2 карточки в ряд → 1 -->
+
+          <article class="pug">
+            <div class="media pug__media"><img src="img/pug-eva.jpg" alt="Мопс Ева"></div>
+            <h3 class="p1 pug__name">Ева</h3>
+            <p class="p2 pug__text">Главная по встречам: первая бежит к двери и проверяет каждого гостя. Любит когда ее гладят, есть и спать у вас на коленях.</p>
+            <a class="btn pug__btn" href="index.html#pugs">Выбрать</a>
+          </article>
+
+          <article class="pug">
+            <div class="media pug__media"><img src="img/pug-zhora.jpg" alt="Мопс Жора"></div>
+            <h3 class="p1 pug__name">Жора</h3>
+            <p class="p2 pug__text">Настоящий гурман с философским взглядом. Обожает внимание, чесание за ушком и позировать в фотозоне.</p>
+            <a class="btn pug__btn" href="index.html#pugs">Выбрать</a>
+          </article>
+
+          <article class="pug">
+            <div class="media pug__media"><img src="img/pug-michael.jpg" alt="Мопс Майкл"></div>
+            <h3 class="p1 pug__name">Майкл</h3>
+            <p class="p2 pug__text">Мягкий и спокойный, как облачко. Лучший выбор, если хочется тихо посидеть рядом и погладить.</p>
+            <a class="btn pug__btn" href="index.html#pugs">Выбрать</a>
+          </article>
+
+          <article class="pug">
+
+            <div class="media pug__media"><img src="img/pug-pixie.jpg" alt="Мопс Пикси"></div>
+            <h3 class="p1 pug__name">Пикси</h3>
+            <p class="p2 pug__text">Наша самая шумная и весёлая малышка. Хрюкает от радости, гоняет игрушки и обязательно проверит, что у вас в карманах.</p>
+            <a class="btn pug__btn" href="index.html#pugs">Выбрать</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ==============================================================
+         ОТЗЫВЫ 
+         ============================================================== -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container reviews__inner">
+        <div class="reviews__head">
+          <h2 class="h2" id="reviews-title">нам доверяют</h2>
+          <p class="p3 reviews__subtitle">Мы любим, когда гости возвращаются — вот что они говорят о Мопсикофе</p>
+        </div>
+
+        <div class="reviews__layout">
+          <!-- reviews__layout — flex-строка: большая карточка слева, колонка справа -->
+
+          <article class="review review--big reviews__big">
+            <h3 class="p1">Алина К.</h3>
+            <p class="p1 review__text">Пришли с подругой на час, а просидели почти три. Мопсы обаятельные, чай вкусный. Обязательно вернёмся с детьми!</p>
+            <p class="review__stars" role="img" aria-label="Оценка: 5 из 5">★★★★★</p>
+            
+          </article>
+
+          <div class="reviews__col">
+            <!-- reviews__col — вложенный flex: две карточки друг под другом -->
+            <article class="review">
+              <h3 class="p1">Марина П.</h3>
+              <p class="p1 review__text">Отличное место, чтобы выдохнуть после работы. Мопсы спокойные, на коленях спят, а фотографии получились просто огонь.</p>
+              <p class="review__stars" role="img" aria-label="Оценка: 5 из 5">★★★★★</p>
+            </article>
+            <article class="review">
+              <h3 class="p1">Тамара К.</h3>
+              <p class="p1 review__text">Брали семейный билет — дочка в восторге! Всё чисто, уютно, про правила рассказали заранее.</p>
+              <p class="review__stars" role="img" aria-label="Оценка: 5 из 5">★★★★★</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ==================================================================
+       FOOTER — подвал: о нас, соцсети, контакты
+       ================================================================== -->
+  <footer class="footer" id="contacts">
+    <div class="container footer__inner">
+      <!-- footer__inner — flex-строка: три группы, space-between разводит их по краям и центру -->
+
+      <div class="footer__col">
+        <p class="p3 footer__title">МопсиКофе</p>
+        <p class="p2 footer__about">Место, где храпят мопсы, а время останавливается</p>
+      </div>
+
+      <div class="footer__socials">
+        <a class="footer__social" href="#" aria-label="Telegram"><img src="img/social-telegram.jpg" alt="Telegram"></a>
+        <a class="footer__social" href="#" aria-label="ВКонтакте"><img src="img/social-vk.jpg" alt="ВКонтакте"></a>
+      </div>
+
+      <address class="footer__col footer__contacts">
+        <!-- <address> — смысловой тег для контактов; font-style нормализуем ниже -->
+        <p class="p3 footer__title">Контакты</p>
+        <a class="p2 footer__contact" href="tel:+89090508682">+ 8 (909) 050 86 82</a>
+        <a class="p2 footer__contact" href="tel:+89124539640">+ 8 (912) 453 96 40</a>
+        <a class="p2 footer__contact footer__mail" href="mailto:mopsik0fe@mail.ru">mopsik0fe@mail.ru</a>
+      </address>
+    </div>
+  </footer>
+
+
+  <script>
+    // Слайдер в hero. Скрипт только показывает одно фото из четырёх —
+    // раскладку страницы он НЕ меняет.
+    (function () {
+      const slider = document.getElementById('slider');                 // находим блок слайдера по id
+      const slides = slider.querySelectorAll('.slider__viewport img');  // все четыре фото
+      let current = 0;                                                  // номер видимого фото
+
+      function show(n) {
+        slides[current].hidden = true;                                  // прячем текущее фото
+        current = (n + slides.length) % slides.length;                  // считаем новый номер по кругу
+        slides[current].hidden = false;                                 // показываем новое фото
+      }
+
+      slider.querySelector('.slider__btn--prev').addEventListener('click', function () { show(current - 1); }); // стрелка «назад»
+      slider.querySelector('.slider__btn--next').addEventListener('click', function () { show(current + 1); }); // стрелка «вперёд»
+    })();
+  </script>
+</body>
+</html>
